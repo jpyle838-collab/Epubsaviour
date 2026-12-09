@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Convert HTML to PDF and EPUB privately in your browser.">
+  <title>Folio | HTML to PDF &amp; EPUB</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="formats.js?v=3"></script>
+  <script defer src="app.js?v=3"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to converter</a>
+  <header class="top">
+    <div class="bar">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>Folio</a>
+      <span class="private"><span aria-hidden="true"></span> Files stay on this device</span>
+    </div>
+  </header>
+  <main id="main">
+    <section class="intro" aria-labelledby="heading">
+      <span class="kicker">DOCUMENT CONVERTER</span>
+      <h1 id="heading">HTML to <em>PDF</em> &amp; <em>EPUB</em></h1>
+      <p>Bring your own HTML, check the preview, and download a document ready to share or read.</p>
+    </section>
+    <div class="workspace">
+      <section class="panel settings" aria-labelledby="input-heading">
+        <div class="panel-head">
+          <div><h2 id="input-heading">Source document</h2><p>Upload an HTML file or paste your code.</p></div>
+          <button class="text-button" id="sample" type="button">Load sample</button>
+        </div>
+        <label class="upload" id="drop">
+          <input id="file" type="file" accept=".html,.htm,text/html">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <span><strong>Choose HTML file</strong><small id="file-label">or drop it here · up to 8 MB</small></span>
+        </label>
+        <label class="field-label" for="source">HTML source</label>
+        <textarea id="source" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="&lt;h1&gt;My document&lt;/h1&gt;&#10;&lt;p&gt;Paste your HTML here…&lt;/p&gt;"></textarea>
+        <details>
+          <summary>Add local images</summary>
+          <label class="field-label" for="assets">PNG, JPEG or GIF files</label>
+          <input id="assets" type="file" multiple accept="image/png,image/jpeg,image/gif">
+          <small>Attach images referenced by filename in the HTML. Embedded images in these formats also work.</small>
+        </details>
+        <div class="divider"></div>
+        <fieldset>
+          <legend>Output format</legend>
+          <div class="formats">
+            <label><input type="radio" name="format" value="pdf" checked><span><b>PDF</b><small>Fixed pages</small></span></label>
+            <label><input type="radio" name="format" value="epub"><span><b>EPUB</b><small>Reflowable ebook</small></span></label>
+          </div>
+        </fieldset>
+        <div class="metadata">
+          <div><label class="field-label" for="title">Document title</label><input id="title" type="text" maxlength="160" placeholder="From your HTML"></div>
+          <div id="paper-setting"><label class="field-label" for="paper">Paper size</label><select id="paper"><option value="a4">A4</option><option value="letter">US Letter</option></select></div>
+          <div id="author-setting" hidden><label class="field-label" for="author">Author (optional)</label><input id="author" type="text" maxlength="120"></div>
+          <div id="quality-setting"><label class="field-label" for="quality">PDF quality</label><select id="quality"><option value="standard">Standard</option><option value="compact">Compact for long books</option></select></div>
+        </div>
+        <button class="primary" id="convert" type="button">Generate PDF preview <span aria-hidden="true">→</span></button>
+        <button class="text-button" id="cancel" type="button" hidden>Cancel conversion</button>
+        <p class="status" id="status" role="status"></p>
+      </section>
+      <section class="panel preview" id="preview-panel" aria-labelledby="preview-heading" aria-busy="false">
+        <div class="panel-head">
+          <div><h2 id="preview-heading">Preview</h2><p id="preview-description">See your document before downloading.</p></div>
+          <span class="chip" id="format-chip">PDF</span>
+        </div>
+        <div class="preview-well" id="preview" tabindex="0" role="region" aria-label="Document preview">
+          <div class="empty">
+            <span class="paper-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+            <strong>Your preview will appear here</strong>
+            <p>Add HTML or load the sample to get started.</p>
+          </div>
+        </div>
+        <div class="preview-foot">
+          <form class="pager" id="pager" hidden>
+            <button id="prev" type="button" aria-label="Previous page">‹</button>
+            <span id="page-count" aria-live="polite"></span>
+            <button id="next" type="button" aria-label="Next page">›</button>
+            <input id="page-number" type="number" min="1" step="1" inputmode="numeric" required aria-label="Page number">
+            <button type="submit" class="jump" aria-label="Go to page">Go</button>
+          </form>
+          <a class="download" id="download" hidden>Download <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <span>Folio</span>
+      <p>Conversion uses a clean reading layout. Scripts, source styles and remote assets are excluded.</p>
+    </footer>
+  </main>
+</body>
+</html>
